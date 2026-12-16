@@ -201,15 +201,17 @@ a{color:var(--pink-dark)}
 .how li{margin:7px 0}
 .how li::marker{color:var(--pink);font-weight:900}
 
-/* ---------- Rarity tier cards ---------- */
+/* ---------- Race rank cards ---------- */
 .tiers{margin:26px 0}
-.tier-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.tier-list{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:14px}
+.tier-list .tier{grid-column:span 2}
+.tier-list .tier:nth-child(4),.tier-list .tier:nth-child(5){grid-column:span 3}
 .tier{
   position:relative;overflow:hidden;color:#ffffff;
   border:3px solid #ffffff;border-radius:26px;padding:16px 18px 15px;
   box-shadow:0 5px 0 rgba(15,60,40,.28),0 14px 22px -14px rgba(15,60,40,.55);
 }
-.tier::before{ /* rarity stars */
+.tier::before{ /* rank stars */
   display:block;margin-bottom:5px;color:#ffe45e;font-size:.95rem;letter-spacing:.28em;
   text-shadow:0 1px 0 rgba(146,96,0,.8),0 0 7px rgba(255,201,60,.75);
 }
@@ -220,19 +222,17 @@ a{color:var(--pink-dark)}
 }
 .t1{background:linear-gradient(160deg,#9fb3a8,#64796c)}
 .t1::before{content:"★"}
-.t2{background:linear-gradient(160deg,#4cc96f,#177a3c)}
+.t2{background:linear-gradient(160deg,#4db8e8,#2277b8)}
 .t2::before{content:"★★"}
-.t3{background:linear-gradient(160deg,#4db8e8,#2277b8)}
+.t3{background:linear-gradient(160deg,#b07fe8,#7438c9)}
 .t3::before{content:"★★★"}
-.t4{background:linear-gradient(160deg,#b07fe8,#7438c9)}
+.t4{background:linear-gradient(160deg,#ff7ab0,#d12e78)}
 .t4::before{content:"★★★★"}
-.t5{background:linear-gradient(160deg,#ff7ab0,#d12e78)}
-.t5::before{content:"★★★★★"}
-.t6{
+.t5{
   background:linear-gradient(120deg,#f5a301,#ffc93c 38%,#ff8fbe 72%,#f4539b);
   box-shadow:0 0 0 2px var(--gold-bright),0 5px 0 rgba(156,28,88,.55),0 16px 26px -12px rgba(245,163,1,.8);
 }
-.t6::before{content:"★★★★★★";color:#ffffff}
+.t5::before{content:"★★★★★";color:#ffffff}
 .tier b{position:relative;z-index:1;display:block;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:1.08rem;text-shadow:0 2px 0 rgba(0,0,0,.2)}
 .tier span{position:relative;z-index:1;display:block;margin-top:4px;font-size:.9rem;font-weight:700;line-height:1.45;color:rgba(255,255,255,.95)}
 
@@ -571,11 +571,10 @@ footer::before{content:"✦ ★ ✦";display:block;margin-bottom:10px;color:var(
   font-size:.74rem;white-space:nowrap;text-shadow:none;
 }
 .bt1{background:linear-gradient(160deg,#9fb3a8,#64796c)}
-.bt2{background:linear-gradient(160deg,#4cc96f,#177a3c)}
-.bt3{background:linear-gradient(160deg,#4db8e8,#2277b8)}
-.bt4{background:linear-gradient(160deg,#b07fe8,#7438c9)}
-.bt5{background:linear-gradient(160deg,#ff7ab0,#d12e78)}
-.bt6{background:linear-gradient(120deg,#f5a301,#ffc93c 38%,#ff8fbe 72%,#f4539b)}
+.bt2{background:linear-gradient(160deg,#4db8e8,#2277b8)}
+.bt3{background:linear-gradient(160deg,#b07fe8,#7438c9)}
+.bt4{background:linear-gradient(160deg,#ff7ab0,#d12e78)}
+.bt5{background:linear-gradient(120deg,#f5a301,#ffc93c 38%,#ff8fbe 72%,#f4539b)}
 .board-col ul{list-style:none;margin:0;padding:0}
 .board-col li{
   display:flex;justify-content:space-between;align-items:baseline;gap:10px;
@@ -631,6 +630,9 @@ footer::before{content:"✦ ★ ✦";display:block;margin-bottom:10px;color:var(
   .stats{grid-template-columns:repeat(2,1fr)}
   .modes{grid-template-columns:1fr}
   .tier-list{grid-template-columns:1fr 1fr}
+  .tier-list .tier{grid-column:span 1}
+  .tier-list .tier:nth-child(4){grid-column:span 1}
+  .tier-list .tier:nth-child(5){grid-column:span 2}
   .searchbox{width:100%}
   .searchbox input{min-width:0;width:100%}
   .grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:11px}
@@ -692,14 +694,13 @@ footer::before{content:"✦ ★ ✦";display:block;margin-bottom:10px;color:var(
     </section>
 
     <section class="tiers">
-      <h2>Rarity tiers</h2>
+      <h2>Race ranks</h2>
       <div class="tier-list">
-        <div class="tier t1"><b>10 pts — Maiden Class</b><span>The answer everyone gets. Special Week, Gold Ship, the Arima Kinen.</span></div>
-        <div class="tier t2"><b>15 pts — Open Class</b><span>Well known, but not the first name on everyone's lips.</span></div>
-        <div class="tier t3"><b>30 pts — Graded Stakes Winner</b><span>You've been paying attention beyond the main cast.</span></div>
-        <div class="tier t4"><b>60 pts — G1 Winner</b><span>Deep-cut knowledge. Most players won't find these.</span></div>
-        <div class="tier t5"><b>85 pts — Triple Crown Champion</b><span>Blink-and-you-missed-them answers, from the far corners of the roster.</span></div>
-        <div class="tier t6"><b>100 pts — Undefeated Triple Crown</b><span>The rarest of the rare, named for the rarest feat on the turf.</span></div>
+        <div class="tier t1"><b>10–15 pts — Pre-Open Race</b><span>The answer everyone gets. Special Week, Gold Ship, the Arima Kinen.</span></div>
+        <div class="tier t2"><b>30 pts — Open Race</b><span>You've been paying attention beyond the main cast.</span></div>
+        <div class="tier t3"><b>60 pts — G3</b><span>Deep-cut knowledge. Most players won't find these.</span></div>
+        <div class="tier t4"><b>85 pts — G2</b><span>Blink-and-you-missed-them answers, from the far corners of the roster.</span></div>
+        <div class="tier t5"><b>100 pts — G1</b><span>The rarest of the rare — only a handful of answers on any board reach G1.</span></div>
       </div>
     </section>
 
@@ -871,22 +872,23 @@ BOARDS.forEach(function(b){
   });
   b._rarest=b.answers.slice().sort(function(x,y){return y.pts-x.pts;})[0];
 });
+/* Race ranks, highest to lowest: G1, G2, G3, Open Race, Pre-Open Race.
+   The two most common point values (10 and 15) are both Pre-Open Race,
+   so only the rarest few answers on a board reach G1. */
 function tierName(pts){
-  if(pts>=100) return "Undefeated Triple Crown";
-  if(pts>=85) return "Triple Crown Champion";
-  if(pts>=60) return "G1 Winner";
-  if(pts>=30) return "Graded Stakes Winner";
-  if(pts>=15) return "Open Class";
-  if(pts>0) return "Maiden Class";
+  if(pts>=100) return "G1";
+  if(pts>=85) return "G2";
+  if(pts>=60) return "G3";
+  if(pts>=30) return "Open Race";
+  if(pts>0) return "Pre-Open Race";
   return "Miss";
 }
 function finalTitle(score){
-  if(score>=700) return "Undefeated Triple Crown";
-  if(score>=550) return "Triple Crown Champion";
-  if(score>=400) return "G1 Winner";
-  if(score>=250) return "Graded Stakes Winner";
-  if(score>=120) return "Open Class";
-  if(score>0) return "Maiden Class";
+  if(score>=700) return "G1";
+  if(score>=550) return "G2";
+  if(score>=400) return "G3";
+  if(score>=250) return "Open Race";
+  if(score>0) return "Pre-Open Race";
   return "Still in the Paddock";
 }
 /* Portraits inlined as data URIs so this single index.html works alone
@@ -1200,12 +1202,11 @@ var timerFill=document.getElementById("timerFill");
 var game=null, timerId=null, timeLeft=0, matched=null, locked=false;
 /* ---------- race track + full answer board ---------- */
 var TIER_META=[
-  {pts:10,name:"Maiden Class",cls:"bt1",stars:"★"},
-  {pts:15,name:"Open Class",cls:"bt2",stars:"★★"},
-  {pts:30,name:"Graded Stakes Winner",cls:"bt3",stars:"★★★"},
-  {pts:60,name:"G1 Winner",cls:"bt4",stars:"★★★★"},
-  {pts:85,name:"Triple Crown Champion",cls:"bt5",stars:"★★★★★"},
-  {pts:100,name:"Undefeated Triple Crown",cls:"bt6",stars:"★★★★★★"}
+  {vals:[10,15],label:"10–15",name:"Pre-Open Race",cls:"bt1",stars:"★"},
+  {vals:[30],label:"30",name:"Open Race",cls:"bt2",stars:"★★"},
+  {vals:[60],label:"60",name:"G3",cls:"bt3",stars:"★★★"},
+  {vals:[85],label:"85",name:"G2",cls:"bt4",stars:"★★★★"},
+  {vals:[100],label:"100",name:"G1",cls:"bt5",stars:"★★★★★"}
 ];
 var reducedMotion=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function trackPos(frac){ return (5+Math.max(0,Math.min(1,frac))*87)+"%"; }
@@ -1293,12 +1294,13 @@ function renderBoard(board,mine){
   var box=document.getElementById("boardBox"); box.innerHTML="";
   var mineLi=null;
   TIER_META.forEach(function(t){
-    var list=board.answers.filter(function(a){ return a.pts===t.pts; });
+    var list=board.answers.filter(function(a){ return t.vals.indexOf(a.pts)!==-1; });
+    list.sort(function(x,y){ return x.pts-y.pts; });
     if(!list.length) return;
     var col=document.createElement("div"); col.className="board-col";
     var h=document.createElement("h4"); h.className=t.cls;
     var ht=document.createElement("span");
-    ht.textContent=t.stars+" "+t.name+" · "+t.pts+" pts";
+    ht.textContent=t.stars+" "+t.name+" · "+t.label+" pts";
     var hc=document.createElement("span"); hc.className="bcount";
     hc.textContent=list.length+(list.length===1?" answer":" answers");
     h.appendChild(ht); h.appendChild(hc); col.appendChild(h);
@@ -1441,6 +1443,7 @@ document.getElementById("nextBtn").addEventListener("click",function(){ game.rou
 document.getElementById("quitBtn").addEventListener("click",function(){ stopTimer(); game=null; gameView.classList.add("hidden"); homeView.classList.remove("hidden"); renderStats(); });
 document.getElementById("dailyBtn").addEventListener("click",function(){ startGame("daily"); });
 document.getElementById("randomBtn").addEventListener("click",function(){ startGame("random"); });
+/* share squares by race rank: G1 gold, G2 orange, G3 purple, Open Race blue, Pre-Open Race green */
 function squareFor(pts){ if(pts>=100) return "🟨"; if(pts>=85) return "🟧"; if(pts>=60) return "🟪"; if(pts>=30) return "🟦"; if(pts>0) return "🟩"; return "⬛"; }
 function finishGame(){
   stopTimer();
